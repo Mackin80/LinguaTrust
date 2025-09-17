@@ -20,10 +20,12 @@ import { Switch } from '@/components/ui/switch';
 import { Separator } from '@/components/ui/separator';
 import { useAuth } from '@/hooks/use-auth';
 import { useToast } from '@/hooks/use-toast';
+import { useRouter } from 'next/navigation';
 
 export default function SettingsPage() {
   const { logOut } = useAuth();
   const { toast } = useToast();
+  const router = useRouter();
 
   const handleLogout = async () => {
     try {
@@ -32,6 +34,7 @@ export default function SettingsPage() {
         title: "Logged Out",
         description: "You have been successfully logged out.",
       });
+      router.push('/login');
     } catch (error: any) {
       toast({
         title: "Logout Failed",

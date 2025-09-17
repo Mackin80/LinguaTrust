@@ -50,7 +50,7 @@ export default function SignupPage() {
       await updateProfile(userCredential.user, {
         displayName: values.name,
       });
-      router.push('/');
+      // Let the AuthProvider handle the redirect
     } catch (error: any) {
       toast({
         variant: 'destructive',

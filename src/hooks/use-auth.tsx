@@ -37,7 +37,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const isPublicRoute = publicRoutes.includes(pathname);
 
     if (!user && !isPublicRoute) {
-      router.push('/signup');
+      router.push('/login');
     } else if (user && isPublicRoute) {
       router.push('/');
     }
@@ -45,7 +45,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const isPublicRoute = publicRoutes.includes(pathname);
 
-  if (loading || (!user && !isPublicRoute)) {
+  // If we are on a public route, just render the children.
+  // The effect above will handle redirecting away if the user is logged in.
+  if (isPublicRoute) {
+    return <AuthContext.Provider value={{ user, loading }}>{children}</AuthContext.Provider>;
+  }
+
+  // If loading or no user, show the loading skeleton for protected routes.
+  if (loading || !user) {
     return (
       <div className="bg-muted/40">
         <div className="relative mx-auto flex min-h-screen max-w-lg flex-col border-x bg-background shadow-2xl p-4">

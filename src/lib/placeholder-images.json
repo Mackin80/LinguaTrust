@@ -8,12 +8,6 @@
       "imageHint": "online banking"
     },
     {
-      "id": "user-avatar",
-      "description": "User profile avatar",
-      "imageUrl": "https://picsum.photos/seed/avatar/60/60",
-      "imageHint": "person portrait"
-    },
-    {
       "id": "seamless-transfer",
       "description": "Illustration for seamless transfers",
       "imageUrl": "https://picsum.photos/seed/transfer/300/300",
@@ -21,9 +15,9 @@
     },
     {
       "id": "cards-promo",
-      "description": "Cards promotion image",
-      "imageUrl": "https://picsum.photos/seed/cards-promo/800/300",
-      "imageHint": "credit card promotion"
+      "description": "A professional woman in a business suit smiling and gesturing welcomingly in a modern office or lobby.",
+      "imageUrl": "https://images.unsplash.com/photo-1571008283727-87303a4adabc?q=80&w=2574&auto=format&fit=crop",
+      "imageHint": "customer service"
     }
   ]
 }

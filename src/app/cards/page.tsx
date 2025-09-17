@@ -1,7 +1,7 @@
 
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -22,6 +22,27 @@ import { user } from '@/lib/data';
 
 export default function CardsPage() {
   const cardsPromoImage = PlaceHolderImages.find((p) => p.id === 'cards-promo');
+
+  useEffect(() => {
+    // Add marquee animation styles
+    const style = document.createElement('style');
+    style.innerHTML = `
+      @keyframes marquee {
+        0% { transform: translateX(100%); }
+        100% { transform: translateX(-100%); }
+      }
+      .animate-marquee {
+        animation: marquee 15s linear infinite;
+        display: inline-block;
+        padding-left: 100%;
+      }
+    `;
+    document.head.appendChild(style);
+
+    return () => {
+      document.head.removeChild(style);
+    };
+  }, []);
 
   const cardDetails = {
     cardType: 'Black',

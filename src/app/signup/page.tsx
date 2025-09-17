@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState } from 'react';
@@ -24,6 +23,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { useToast } from '@/hooks/use-toast';
 import { FirebaseError } from 'firebase/app';
 import { updateProfile } from 'firebase/auth';
+import { auth } from '@/lib/firebase';
 
 const formSchema = z.object({
   fullName: z.string().min(1, 'Full name is required'),
@@ -162,7 +162,3 @@ export default function SignupPage() {
     </div>
   );
 }
-
-// This import is necessary to make the signUp function available.
-// It seems counter-intuitive, but it's required for the functions passed via context to have the auth object.
-import { auth } from '@/lib/firebase';

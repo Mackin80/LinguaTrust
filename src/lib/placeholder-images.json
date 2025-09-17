@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "logo",
+      "description": "Innovest Pacific Trust logo",
+      "imageUrl": "https://picsum.photos/seed/logo/50/50",
+      "imageHint": "company logo"
+    },
+    {
+      "id": "promo-image",
+      "description": "Online banking promotion image",
+      "imageUrl": "https://picsum.photos/seed/promo/800/300",
+      "imageHint": "banking promotion"
+    },
+    {
+      "id": "user-avatar",
+      "description": "User profile avatar",
+      "imageUrl": "https://picsum.photos/seed/avatar/60/60",
+      "imageHint": "person portrait"
+    }
+  ]
 }

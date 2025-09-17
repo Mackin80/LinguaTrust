@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Button } from './ui/button';
 import { CheckCircle, Landmark } from 'lucide-react';
@@ -8,10 +9,16 @@ import { CheckCircle, Landmark } from 'lucide-react';
 export default function LoanDialogs() {
   const [isSelectionOpen, setSelectionOpen] = useState(false);
   const [isSuccessOpen, setSuccessOpen] = useState(false);
+  const router = useRouter();
 
-  const handleLoanTypeSelect = () => {
+  const handleLoanTypeSelect = (loanType: 'personal' | 'mortgage' | 'auto') => {
     setSelectionOpen(false);
-    setSuccessOpen(true);
+    if (loanType === 'personal') {
+      router.push('/loans/personal');
+    } else {
+      // For other loan types, we can show the success message for now
+      setSuccessOpen(true);
+    }
   };
 
   return (
@@ -27,9 +34,9 @@ export default function LoanDialogs() {
             <DialogTitle>Select Loan Type</DialogTitle>
           </DialogHeader>
           <div className="flex flex-col gap-4 py-4">
-            <Button onClick={handleLoanTypeSelect}>Personal Loan</Button>
-            <Button onClick={handleLoanTypeSelect}>Mortgage Loan</Button>
-            <Button onClick={handleLoanTypeSelect}>Auto Loan</Button>
+            <Button onClick={() => handleLoanTypeSelect('personal')}>Personal Loan</Button>
+            <Button onClick={() => handleLoanTypeSelect('mortgage')}>Mortgage Loan</Button>
+            <Button onClick={() => handleLoanTypeSelect('auto')}>Auto Loan</Button>
           </div>
         </DialogContent>
       </Dialog>

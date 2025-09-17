@@ -18,6 +18,8 @@ export default function LoanDialogs() {
       router.push('/loans/personal');
     } else if (loanType === 'mortgage') {
       router.push('/loans/mortgage');
+    } else if (loanType === 'auto') {
+      router.push('/loans/auto');
     } else {
       // For other loan types, we can show the success message for now
       setSuccessOpen(true);

@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { ThemeProvider } from '@/hooks/use-theme';
 import { Toaster } from '@/components/ui/toaster';
-import { AuthProvider } from '@/hooks/use-auth';
 import { LanguageProvider } from '@/hooks/language-provider';
 
 export const metadata: Metadata = {
@@ -25,11 +24,9 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <AuthProvider>
             <LanguageProvider>
               {children}
             </LanguageProvider>
-          </AuthProvider>
           <Toaster />
         </ThemeProvider>
       </body>

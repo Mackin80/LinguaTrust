@@ -1,6 +1,7 @@
 
 'use client';
 
+import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
@@ -29,6 +30,9 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import BottomNav from '@/components/bottom-nav';
 import AppHeader from '@/components/header';
 import Link from 'next/link';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { CheckCircle } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 const formSchema = z.object({
   firstName: z.string().min(1, 'First name is required'),
@@ -52,6 +56,9 @@ const formSchema = z.object({
 });
 
 export default function PersonalLoanPage() {
+  const [isSuccessDialogOpen, setIsSuccessDialogOpen] = useState(false);
+  const router = useRouter();
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -77,8 +84,13 @@ export default function PersonalLoanPage() {
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
     // Here you would typically handle form submission, e.g., send to an API
-    alert('Loan application submitted successfully!');
+    setIsSuccessDialogOpen(true);
   }
+
+  const handleCloseSuccessDialog = () => {
+    setIsSuccessDialogOpen(false);
+    router.push('/');
+  };
 
   const states = [
     'Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware', 'Florida', 'Georgia', 'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky', 'Louisiana', 'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota', 'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota', 'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island', 'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virginia', 'Washington', 'West Virginia', 'Wisconsin', 'Wyoming'
@@ -362,8 +374,28 @@ export default function PersonalLoanPage() {
            </CardContent>
             </Card>
         </main>
+
+        <Dialog open={isSuccessDialogOpen} onOpenChange={setIsSuccessDialogOpen}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle className="text-center">Application Submitted!</DialogTitle>
+            </DialogHeader>
+            <div className="flex flex-col items-center text-center gap-4 py-4">
+              <CheckCircle className="w-16 h-16 text-green-500" />
+              <p className="text-muted-foreground">
+                Application Submitted Successfully. You will receive a confirmation email in 24 hours. A loan officer will contact you within 1-3 business days.
+              </p>
+              <Button onClick={handleCloseSuccessDialog} className="w-full">
+                OK
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
+
         <BottomNav />
       </div>
     </div>
   );
 }
+
+    

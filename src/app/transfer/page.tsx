@@ -47,8 +47,10 @@ export default function TransferPage() {
                   <Landmark className="mr-3" /> Transfer to Bank Account
                 </Link>
               </Button>
-              <Button variant="outline" className="justify-start">
-                <Bitcoin className="mr-3" /> Transfer to Bitcoin Wallet
+              <Button variant="outline" className="justify-start" asChild>
+                <Link href="/transfer/bitcoin-wallet">
+                  <Bitcoin className="mr-3" /> Transfer to Bitcoin Wallet
+                </Link>
               </Button>
             </div>
           </section>

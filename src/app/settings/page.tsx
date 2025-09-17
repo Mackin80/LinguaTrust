@@ -48,12 +48,15 @@ export default function SettingsPage() {
               <Button
                 variant="ghost"
                 className="w-full justify-between h-auto py-3 px-4"
+                asChild
               >
-                <div className="flex items-center gap-3">
-                  <Shield className="w-5 h-5 text-muted-foreground" />
-                  <span>Change PIN</span>
-                </div>
-                <ChevronRight className="w-5 h-5 text-muted-foreground" />
+                <Link href="/settings/change-pin">
+                  <div className="flex items-center gap-3">
+                    <Shield className="w-5 h-5 text-muted-foreground" />
+                    <span>Change PIN</span>
+                  </div>
+                  <ChevronRight className="w-5 h-5 text-muted-foreground" />
+                </Link>
               </Button>
               <Separator />
               <Button

@@ -8,6 +8,7 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
+import { useAuth } from '@/hooks/use-auth';
 
 import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -15,6 +16,7 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import ThemeToggle from '@/components/theme-toggle';
+import { useToast } from '@/hooks/use-toast';
 
 const formSchema = z.object({
   fullName: z.string().min(1, 'Full name is required'),
@@ -25,6 +27,8 @@ const formSchema = z.object({
 
 export default function SignupPage() {
   const router = useRouter();
+  const { signUp } = useAuth();
+  const { toast } = useToast();
   const logo = PlaceHolderImages.find((p) => p.id === 'logo');
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -37,9 +41,22 @@ export default function SignupPage() {
     },
   });
 
-  const onSubmit = (values: z.infer<typeof formSchema>) => {
-    console.log('Signup submitted', values);
-    router.push('/');
+  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+    try {
+      await signUp(values.email, values.password);
+      toast({
+        title: "Signup Successful",
+        description: "Your account has been created. Please log in.",
+      });
+      router.push('/login');
+    } catch (error: any) {
+      console.error('Signup failed', error);
+      toast({
+        title: "Signup Failed",
+        description: error.message || "An unexpected error occurred.",
+        variant: "destructive",
+      });
+    }
   };
 
   return (
@@ -125,8 +142,8 @@ export default function SignupPage() {
                                         </FormItem>
                                     )}
                                 />
-                                <Button type="submit" className="w-full">
-                                    Sign Up
+                                <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
+                                    {form.formState.isSubmitting ? 'Signing up...' : 'Sign Up'}
                                 </Button>
                             </form>
                         </Form>

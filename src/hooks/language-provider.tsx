@@ -1,7 +1,7 @@
-// src/contexts/LanguageContext.tsx
+// src/hooks/language-provider.tsx
 'use client';
 
-import React, { createContext, useState, ReactNode } from 'react';
+import React, { createContext, useState, ReactNode, useContext } from 'react';
 
 type Language = {
   name: string;

@@ -10,8 +10,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 interface AuthContextType {
   currentUser: User | null;
   loading: boolean;
-  signUp: typeof createUserWithEmailAndPassword;
-  logIn: typeof signInWithEmailAndPassword;
+  signUp: (email: string, pass: string) => Promise<any>;
+  logIn: (email: string, pass: string) => Promise<any>;
   logOut: () => Promise<void>;
 }
 
@@ -43,8 +43,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [currentUser, loading, pathname, router]);
 
-  const signUp = (email: string, pass: string) => createUserWithEmailAndPassword(auth, email, pass);
-  const logIn = (email: string, pass: string) => signInWithEmailAndPassword(auth, email, pass);
+  const signUp = (email: string, pass: string) => {
+    return createUserWithEmailAndPassword(auth, email, pass);
+  };
+
+  const logIn = (email: string, pass: string) => {
+    return signInWithEmailAndPassword(auth, email, pass);
+  };
+  
   const logOut = async () => {
     await signOut(auth);
     router.push('/login');
@@ -80,7 +86,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   return (
     <AuthContext.Provider value={value}>
-      {children}
+      {!loading && children}
     </AuthContext.Provider>
   );
 };

@@ -62,8 +62,8 @@ export default function TransferPage() {
                     <Image
                         src={seamlessTransferImage.imageUrl}
                         alt={seamlessTransferImage.description}
-                        layout="fill"
-                        objectFit="cover"
+                        fill
+                        style={{ objectFit: 'cover' }}
                         data-ai-hint={seamlessTransferImage.imageHint}
                     />
                  </div>

@@ -8,7 +8,6 @@ import {
   Bitcoin,
   Users,
   UserPlus,
-  ChevronRight,
 } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -96,8 +95,10 @@ export default function TransferPage() {
                 </AccordionItem>
               </Accordion>
 
-              <Button variant="outline" className="w-full justify-start">
-                <UserPlus className="mr-3" /> Add new Beneficiary
+              <Button asChild variant="outline" className="w-full justify-start">
+                <Link href="/transfer/add-beneficiary">
+                  <UserPlus className="mr-3" /> Add new Beneficiary
+                </Link>
               </Button>
             </div>
           </section>

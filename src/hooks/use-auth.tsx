@@ -1,17 +1,16 @@
-
 'use client';
 
 import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
-import { onAuthStateChanged, User, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from 'firebase/auth';
+import { onAuthStateChanged, User, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, Auth } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { Skeleton } from '@/components/ui/skeleton';
 
 interface AuthContextType {
   user: User | null;
   loading: boolean;
-  signUp: typeof createUserWithEmailAndPassword;
-  login: typeof signInWithEmailAndPassword;
+  signUp: (email: string, pass: string) => ReturnType<typeof createUserWithEmailAndPassword>;
+  login: (email: string, pass: string) => ReturnType<typeof signInWithEmailAndPassword>;
   logout: () => Promise<void>;
 }
 
@@ -46,6 +45,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [user, loading, pathname, router]);
 
+  const signUp = (email: string, pass: string) => {
+    return createUserWithEmailAndPassword(auth, email, pass);
+  }
+
+  const login = (email: string, pass: string) => {
+    return signInWithEmailAndPassword(auth, email, pass);
+  }
+
   const logout = async () => {
     await signOut(auth);
     setUser(null);
@@ -55,8 +62,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const value = {
     user,
     loading,
-    signUp: createUserWithEmailAndPassword,
-    login: signInWithEmailAndPassword,
+    signUp,
+    login,
     logout,
   };
 

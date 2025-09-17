@@ -23,7 +23,6 @@ import { useAuth } from '@/hooks/use-auth';
 import { useToast } from '@/hooks/use-toast';
 import { FirebaseError } from 'firebase/app';
 import { updateProfile } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
 
 const formSchema = z.object({
   fullName: z.string().min(1, 'Full name is required'),
@@ -49,7 +48,7 @@ export default function SignupPage() {
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     setIsLoading(true);
     try {
-      const userCredential = await signUp(auth, values.email, values.password);
+      const userCredential = await signUp(values.email, values.password);
       await updateProfile(userCredential.user, { displayName: values.fullName });
 
       toast({

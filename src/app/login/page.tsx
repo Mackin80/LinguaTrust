@@ -22,7 +22,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { useAuth } from '@/hooks/use-auth';
 import { useToast } from '@/hooks/use-toast';
 import { FirebaseError } from 'firebase/app';
-import { auth } from '@/lib/firebase';
 
 const formSchema = z.object({
   email: z.string().email('Please enter a valid email address.'),
@@ -46,7 +45,7 @@ export default function LoginPage() {
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     setIsLoading(true);
     try {
-      await login(auth, values.email, values.password);
+      await login(values.email, values.password);
       toast({
         title: 'Login Successful',
         description: 'Welcome back!',

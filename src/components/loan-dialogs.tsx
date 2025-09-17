@@ -30,7 +30,7 @@ export default function LoanDialogs() {
     <>
       <Dialog open={isSelectionOpen} onOpenChange={setSelectionOpen}>
         <DialogTrigger asChild>
-          <Button variant="outline" className="w-full bg-blue-500 hover:bg-blue-600 text-white border-0">
+          <Button variant="default" className="w-full">
             <Landmark className="me-2" /> Apply Now
           </Button>
         </DialogTrigger>

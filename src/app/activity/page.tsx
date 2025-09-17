@@ -56,7 +56,7 @@ export default function ActivityPage() {
               <div className="absolute bottom-0 left-0 w-full h-16 bg-gradient-to-t from-black/70 to-transparent" />
               <div className="absolute bottom-0 left-0 w-full overflow-hidden">
                 <p className="w-full text-white font-bold text-lg whitespace-nowrap animate-marquee">
-                  Customer Satisfaction is Our Priority
+                  Your Financial Security is Our Top Priority.
                 </p>
               </div>
             </div>

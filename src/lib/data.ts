@@ -1,14 +1,14 @@
 // Mock data for the LinguaTrust app
 
 export const user = {
-  name: 'James Michael Maddox',
+  name: 'James Maddox',
 };
 
 export const accounts = [
   {
     type: 'Fiat',
     title: 'INNOVEST PACIFIC TRUST',
-    holder: 'James Michael Maddox',
+    holder: 'James Maddox',
     accountLabel: 'Fiat Account',
     accountNumber: '•••• 4600',
     balanceLabel: 'Available Balance',
@@ -21,7 +21,7 @@ export const accounts = [
   {
     type: 'Crypto',
     title: 'BITCOIN WALLET',
-    holder: 'James Michael Maddox',
+    holder: 'James Maddox',
     accountLabel: 'Crypto Account',
     accountNumber: '₿ BTC',
     balanceLabel: 'Bitcoin Balance',

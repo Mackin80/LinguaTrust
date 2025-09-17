@@ -114,7 +114,7 @@ export default function HomePage() {
           </div>
           <div>
             <h3 className="text-muted-foreground flex items-center gap-2">
-              Good Morning <Hand className="w-4 h-4 text-accent" />
+              Welcome back,
             </h3>
             <h2 className="text-2xl font-bold font-headline">{user.name}</h2>
           </div>
@@ -139,15 +139,15 @@ export default function HomePage() {
         <div className="absolute bottom-0 left-0 w-full h-16 bg-gradient-to-t from-black/70 to-transparent" />
         <div className="absolute bottom-0 left-0 w-full overflow-hidden">
           <p className="w-full text-white font-bold text-lg whitespace-nowrap animate-marquee">
-            Banking At Your Fingertips
+            Secure & Seamless Banking at Your Fingertips.
           </p>
         </div>
       </div>
       
       {/* Card Section */}
-      <Card className="shadow-lg bg-gradient-to-br from-primary via-blue-800 to-indigo-900 text-primary-foreground">
+      <Card className="shadow-lg bg-gradient-to-br from-gray-900 via-gray-800 to-black text-primary-foreground">
         <CardHeader className="flex flex-row items-center justify-between">
-          <p className="font-semibold">Credit Card</p>
+          <p className="font-semibold">Virtual Card</p>
           <VisaIcon className="w-16 h-auto" />
         </CardHeader>
         <CardContent className="space-y-4">
@@ -156,7 +156,7 @@ export default function HomePage() {
             <span>Exp: 12/25</span>
             <span>CVV: ***</span>
           </div>
-           <Button variant="secondary" className="w-full">Manage Card</Button>
+           <Button variant="outline" className="w-full bg-white/10 hover:bg-white/20 border-white/20">Manage Card</Button>
         </CardContent>
       </Card>
 
@@ -166,8 +166,8 @@ export default function HomePage() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-3">
-                 <div className="p-2 bg-blue-100 dark:bg-blue-900/50 rounded-full">
-                  <Landmark className="w-5 h-5 text-blue-600 dark:text-blue-300" />
+                 <div className="p-2 bg-primary/10 rounded-full">
+                  <Landmark className="w-5 h-5 text-primary" />
                 </div>
                 <h3 className="font-semibold font-headline">Loans</h3>
               </div>
@@ -181,15 +181,15 @@ export default function HomePage() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-orange-100 dark:bg-orange-900/50 rounded-full">
-                  <CreditCard className="w-5 h-5 text-orange-600 dark:text-orange-300" />
+                <div className="p-2 bg-primary/10 rounded-full">
+                  <CreditCard className="w-5 h-5 text-primary" />
                 </div>
                 <h3 className="font-semibold font-headline">Virtual Cards</h3>
               </div>
               <span className="text-xs bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300 px-2 py-1 rounded-full">Active</span>
             </div>
             <p className="text-sm text-muted-foreground mb-4">Card ending in •••• 7360</p>
-            <Button variant="outline" className="w-full bg-orange-500 hover:bg-orange-600 text-white border-0">
+            <Button variant="secondary" className="w-full">
               <CreditCard className="me-2" /> Manage Cards
             </Button>
           </CardContent>

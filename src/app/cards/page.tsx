@@ -53,7 +53,7 @@ export default function CardsPage() {
              <div className="absolute bottom-0 left-0 w-full h-16 bg-gradient-to-t from-black/70 to-transparent" />
              <div className="absolute bottom-0 left-0 w-full overflow-hidden">
                 <p className="w-full text-white font-bold text-lg whitespace-nowrap animate-marquee">
-                    Innovest Pacific Trust Your Progressive Banking Partner... We offer great banking service.
+                    Your Partner in Progressive Banking. Great Service, Always.
                 </p>
              </div>
           </section>
@@ -67,25 +67,27 @@ export default function CardsPage() {
                 <span className="font-semibold px-2 py-1 rounded-full bg-muted text-muted-foreground">{cardDetails.cardType}</span>
             </div>
             
-            <Card className="shadow-lg bg-gradient-to-br from-primary via-blue-800 to-indigo-900 text-primary-foreground">
+            <Card className="shadow-lg bg-gradient-to-br from-gray-900 via-gray-800 to-black text-primary-foreground">
                 <CardHeader>
                     <div className="flex justify-between items-start">
                         <div>
                             <p className="font-semibold">{cardDetails.bankName}</p>
                             <p className="text-xs opacity-80">Virtual Card</p>
                         </div>
-                        <div className="w-8 h-8 bg-yellow-400/80 rounded-md"></div>
+                         <VisaIcon className="w-16 h-auto" />
                     </div>
                 </CardHeader>
                 <CardContent className="space-y-4">
                     <p className="text-2xl font-code tracking-widest">{cardDetails.cardNumber}</p>
                     <div className="flex justify-between items-end">
-                        <p className="font-medium">{cardDetails.cardHolder}</p>
+                       <div>
+                         <span className="text-xs opacity-80 block">CARD HOLDER</span>
+                         <p className="font-medium">{cardDetails.cardHolder}</p>
+                       </div>
                         <div className="text-right">
                              <span className="text-xs opacity-80 block">VALID THRU</span>
                              <span className="font-medium text-sm">{cardDetails.validThru}</span>
                         </div>
-                         <VisaIcon className="w-16 h-auto" />
                     </div>
                 </CardContent>
             </Card>

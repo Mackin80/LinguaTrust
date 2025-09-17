@@ -12,7 +12,7 @@ interface AuthContextType {
   loading: boolean;
   signUp: typeof createUserWithEmailAndPassword;
   logIn: typeof signInWithEmailAndPassword;
-  logOut: typeof signOut;
+  logOut: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -43,9 +43,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [currentUser, loading, pathname, router]);
 
-  const signUp = (email: any, pass: any) => createUserWithEmailAndPassword(auth, email, pass);
-  const logIn = (email: any, pass: any) => signInWithEmailAndPassword(auth, email, pass);
-  const logOut = () => signOut(auth);
+  const signUp = (email: string, pass: string) => createUserWithEmailAndPassword(auth, email, pass);
+  const logIn = (email: string, pass: string) => signInWithEmailAndPassword(auth, email, pass);
+  const logOut = async () => {
+    await signOut(auth);
+    router.push('/login');
+  };
 
   const value = {
     currentUser,

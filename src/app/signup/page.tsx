@@ -25,7 +25,6 @@ const formSchema = z.object({
 
 export default function SignupPage() {
   const router = useRouter();
-  const loginImage = PlaceHolderImages.find((p) => p.id === 'login-promo');
   const logo = PlaceHolderImages.find((p) => p.id === 'logo');
 
   const form = useForm<z.infer<typeof formSchema>>({

@@ -1,20 +1,18 @@
+
 'use client';
 
 import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
-import { onAuthStateChanged, User, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, Auth } from 'firebase/auth';
+import { onAuthStateChanged, User } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { Skeleton } from '@/components/ui/skeleton';
 
 interface AuthContextType {
   user: User | null;
   loading: boolean;
-  signUp: (email: string, pass: string) => ReturnType<typeof createUserWithEmailAndPassword>;
-  login: (email: string, pass: string) => ReturnType<typeof signInWithEmailAndPassword>;
-  logout: () => Promise<void>;
 }
 
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
+const AuthContext = createContext<AuthContextType>({ user: null, loading: true });
 
 const publicRoutes = ['/login', '/signup'];
 
@@ -45,28 +43,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [user, loading, pathname, router]);
 
-  const signUp = (email: string, pass: string) => {
-    return createUserWithEmailAndPassword(auth, email, pass);
-  }
-
-  const login = (email: string, pass: string) => {
-    return signInWithEmailAndPassword(auth, email, pass);
-  }
-
-  const logout = async () => {
-    await signOut(auth);
-    setUser(null);
-    router.push('/login');
-  };
-
-  const value = {
-    user,
-    loading,
-    signUp,
-    login,
-    logout,
-  };
-
   const isPublicRoute = publicRoutes.includes(pathname);
 
   if (loading || (!user && !isPublicRoute)) {
@@ -95,7 +71,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     );
   }
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ user, loading }}>{children}</AuthContext.Provider>;
 };
 
 export const useAuth = () => {

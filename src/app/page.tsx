@@ -39,6 +39,27 @@ export default function HomePage() {
   const originalContentRef = useRef<string | null>(null);
 
   useEffect(() => {
+    // Add marquee animation styles
+    const style = document.createElement('style');
+    style.innerHTML = `
+      @keyframes marquee {
+        0% { transform: translateX(100%); }
+        100% { transform: translateX(-100%); }
+      }
+      .animate-marquee {
+        animation: marquee 15s linear infinite;
+        display: inline-block;
+        padding-left: 100%;
+      }
+    `;
+    document.head.appendChild(style);
+
+    return () => {
+      document.head.removeChild(style);
+    };
+  }, []);
+
+  useEffect(() => {
     if (language.code === 'en') {
       setTranslatedHtml(null);
       setDirection('ltr');
@@ -205,18 +226,3 @@ export default function HomePage() {
     </div>
   );
 }
-
-// Add marquee animation to tailwind config if not present, or here in a style tag
-const style = document.createElement('style');
-style.innerHTML = `
-  @keyframes marquee {
-    0% { transform: translateX(100%); }
-    100% { transform: translateX(-100%); }
-  }
-  .animate-marquee {
-    animation: marquee 15s linear infinite;
-    display: inline-block;
-    padding-left: 100%;
-  }
-`;
-document.head.appendChild(style);

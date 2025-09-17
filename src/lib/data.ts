@@ -60,3 +60,73 @@ export const notifications = [
     description: 'Dear Customer, We detected a login attempt to your Innovest Pacific Trust account on April 11, 2022...',
   },
 ];
+
+export type Transaction = {
+    type: string;
+    description: string;
+    amount: string;
+    date: string;
+};
+
+export const activityFeed: Transaction[] = [
+    {
+        type: "DIRECT DEPOSIT",
+        description: "#CDT0000439 ASHLEY SANCHEZ",
+        amount: "+$1,000,000.00",
+        date: "20 May 2025"
+    },
+    {
+        type: "DIRECT DEPOSIT",
+        description: "#CDT0000438 GAZPROM",
+        amount: "+$19,000,340.68",
+        date: "17 April 2025"
+    },
+    {
+        type: "COUNTER CREDIT",
+        description: "#CDT0000437",
+        amount: "+$22,995.00",
+        date: "26 April 2022"
+    },
+    {
+        type: "ROBINHOOD WEB",
+        description: "#DBT0000261 DES-FUNDS",
+        amount: "-$1,000.00",
+        date: "26 April 2022"
+    },
+    {
+        type: "ROBINHOOD WEB",
+        description: "#DBT0000260 DES-FUNDS",
+        amount: "-$1,000.00",
+        date: "26 April 2022"
+    },
+    {
+        type: "COUNTER CREDIT",
+        description: "#CDT000436",
+        amount: "+$980.00",
+        date: "25 April 2022"
+    },
+    {
+        type: "DIRECT CAPITAL",
+        description: "#DBT0000259 KEVIN JOE CO.",
+        amount: "-$573.00",
+        date: "25 April 2022"
+    },
+    {
+        type: "ROBINHOOD WEB",
+        description: "#DBT0000258 DES-FUNDS",
+        amount: "-$3,000.00",
+        date: "24 April 2022"
+    },
+    {
+        type: "BANK OF AMERICA ATM",
+        description: "#CDT0000435 DEPOSIT EASTLAND",
+        amount: "+$3,110.00",
+        date: "23 April 2022"
+    },
+    {
+        type: "DIRECT CAPITAL",
+        description: "#DBT0000287 MR. JAMES SHARP",
+        amount: "-$0.00",
+        date: "12 April 2022"
+    }
+];

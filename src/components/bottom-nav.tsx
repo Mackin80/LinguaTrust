@@ -21,11 +21,11 @@ const BottomNav = () => {
     <footer className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-lg border-t bg-background/80 backdrop-blur-sm">
       <div className="flex justify-around items-center h-16">
         {navItems.map((item) => {
-          const isActive = pathname === item.href;
+          const isActive = (item.href === '/' && pathname === item.href) || (item.href !== '/' && pathname.startsWith(item.href));
           return (
             <Link
               key={item.label}
-              href="#" // All links are placeholders for now
+              href={item.href}
               className={cn(
                 'flex flex-col items-center justify-center gap-1 w-full text-muted-foreground hover:text-primary transition-colors',
                 isActive && 'text-primary'

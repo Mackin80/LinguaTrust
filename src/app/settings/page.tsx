@@ -18,8 +18,15 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
 import { Separator } from '@/components/ui/separator';
+import { useRouter } from 'next/navigation';
 
 export default function SettingsPage() {
+  const router = useRouter();
+
+  const handleLogout = () => {
+    router.push('/login');
+  };
+
   return (
     <div className="bg-muted/40">
       <div className="relative mx-auto flex min-h-screen max-w-lg flex-col border-x bg-background shadow-2xl">
@@ -119,7 +126,7 @@ export default function SettingsPage() {
             </CardContent>
           </Card>
           
-          <Button className="w-full" variant="destructive">Logout</Button>
+          <Button className="w-full" variant="destructive" onClick={handleLogout}>Logout</Button>
         </main>
 
         <BottomNav />

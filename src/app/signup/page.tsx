@@ -22,7 +22,6 @@ const formSchema = z.object({
   fullName: z.string().min(1, 'Full name is required'),
   email: z.string().email('Invalid email address'),
   password: z.string().min(8, 'Password must be at least 8 characters'),
-  pin: z.string().length(4, 'PIN must be 4 digits'),
 });
 
 export default function SignupPage() {
@@ -37,7 +36,6 @@ export default function SignupPage() {
       fullName: '',
       email: '',
       password: '',
-      pin: '',
     },
   });
 
@@ -127,19 +125,6 @@ export default function SignupPage() {
                                         </FormControl>
                                         <FormMessage />
                                     </FormItem>
-                                    )}
-                                />
-                                <FormField
-                                    control={form.control}
-                                    name="pin"
-                                    render={({ field }) => (
-                                        <FormItem>
-                                            <FormLabel>4-Digit PIN</FormLabel>
-                                            <FormControl>
-                                                <Input type="password" maxLength={4} placeholder="Create a 4-digit PIN" {...field} />
-                                            </FormControl>
-                                            <FormMessage />
-                                        </FormItem>
                                     )}
                                 />
                                 <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>

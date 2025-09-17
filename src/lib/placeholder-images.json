@@ -17,6 +17,12 @@
       "description": "User profile avatar",
       "imageUrl": "https://picsum.photos/seed/avatar/60/60",
       "imageHint": "person portrait"
+    },
+    {
+      "id": "seamless-transfer",
+      "description": "Illustration for seamless transfers",
+      "imageUrl": "https://picsum.photos/seed/transfer/300/300",
+      "imageHint": "secure transaction"
     }
   ]
 }

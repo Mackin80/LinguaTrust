@@ -10,6 +10,7 @@ import {
   UserPlus,
   ChevronRight,
 } from 'lucide-react';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import AppHeader from '@/components/header';
@@ -36,8 +37,10 @@ export default function TransferPage() {
           <section>
             <h3 className="text-lg font-semibold mb-4">Transfer Options</h3>
             <div className="grid grid-cols-1 gap-3">
-              <Button variant="outline" className="justify-start">
-                <ArrowRightLeft className="mr-3" /> Own Account Transfer
+              <Button variant="outline" className="justify-start" asChild>
+                <Link href="/transfer/own-account">
+                  <ArrowRightLeft className="mr-3" /> Own Account Transfer
+                </Link>
               </Button>
               <Button variant="outline" className="justify-start">
                 <Landmark className="mr-3" /> Transfer to Bank Account

@@ -8,6 +8,7 @@ import {
   FileText,
   Fingerprint,
   Landmark,
+  LogOut,
 } from 'lucide-react';
 import AppHeader from '@/components/header';
 import BottomNav from '@/components/bottom-nav';
@@ -17,10 +18,30 @@ import { Switch } from '@/components/ui/switch';
 import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
+import { useAuth } from '@/hooks/use-auth';
 
 export default function SettingsPage() {
   const { toast } = useToast();
   const router = useRouter();
+  const { logout } = useAuth();
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      toast({
+        title: 'Logged Out',
+        description: 'You have been successfully logged out.',
+      });
+      router.push('/login');
+    } catch (error) {
+      console.error('Logout failed:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Logout Failed',
+        description: 'Something went wrong. Please try again.',
+      });
+    }
+  };
 
   return (
     <div className="bg-muted/40">
@@ -71,6 +92,10 @@ export default function SettingsPage() {
               </Button>
             </CardContent>
           </Card>
+
+          <Button onClick={handleLogout} variant="destructive" className="w-full">
+            <LogOut className="mr-2 h-4 w-4" /> Logout
+          </Button>
         </main>
 
         <BottomNav />

@@ -3,9 +3,9 @@
   "placeholderImages": [
     {
       "id": "promo-image",
-      "description": "Online banking promotion image",
-      "imageUrl": "https://picsum.photos/seed/promo/800/300",
-      "imageHint": "banking promotion"
+      "description": "Woman using a smartphone for online banking while holding a card.",
+      "imageUrl": "https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?q=80&w=2400&auto=format&fit=crop",
+      "imageHint": "online banking"
     },
     {
       "id": "user-avatar",

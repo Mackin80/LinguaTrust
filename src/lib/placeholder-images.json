@@ -2,12 +2,6 @@
 {
   "placeholderImages": [
     {
-      "id": "logo",
-      "description": "Innovest Pacific Trust logo",
-      "imageUrl": "https://picsum.photos/seed/logo/50/50",
-      "imageHint": "company logo"
-    },
-    {
       "id": "promo-image",
       "description": "Online banking promotion image",
       "imageUrl": "https://picsum.photos/seed/promo/800/300",
@@ -30,12 +24,6 @@
       "description": "Cards promotion image",
       "imageUrl": "https://picsum.photos/seed/cards-promo/800/300",
       "imageHint": "credit card promotion"
-    },
-    {
-      "id": "login-promo",
-      "description": "Secure login promotion",
-      "imageUrl": "https://picsum.photos/seed/login-promo/800/450",
-      "imageHint": "secure login"
     }
   ]
 }

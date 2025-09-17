@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import AppHeader from '@/components/header';
 import BottomNav from '@/components/bottom-nav';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -57,24 +57,24 @@ export default function TransferPage() {
 
           <section>
             <Card className="overflow-hidden">
-                <CardContent className="p-0 flex flex-col md:flex-row items-center">
-                    <div className="p-6 flex-1">
-                        <h3 className="text-xl font-bold font-headline">Experience Seamless Transfers</h3>
-                        <p className="text-sm text-muted-foreground">Effortless & Secure Transactions</p>
-                        <p className="text-sm mt-2">Experience seamless transfers with Innovest Pacific Trust, where sending and receiving funds is effortless and efficient.</p>
-                    </div>
-                    {seamlessTransferImage && (
-                    <div className="w-full md:w-1/3 h-48 md:h-full flex-shrink-0">
-                        <Image
-                            src={seamlessTransferImage.imageUrl}
-                            alt={seamlessTransferImage.description}
-                            width={300}
-                            height={300}
-                            className="w-full h-full object-cover"
-                            data-ai-hint={seamlessTransferImage.imageHint}
-                        />
-                    </div>
-                    )}
+              {seamlessTransferImage && (
+                 <div className="relative h-48 w-full">
+                    <Image
+                        src={seamlessTransferImage.imageUrl}
+                        alt={seamlessTransferImage.description}
+                        layout="fill"
+                        objectFit="cover"
+                        data-ai-hint={seamlessTransferImage.imageHint}
+                    />
+                 </div>
+              )}
+              <CardHeader>
+                <CardTitle>Experience Seamless Transfers</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  Experience seamless transfers with Innovest Pacific Trust, where sending and receiving funds is effortless and efficient.
+                </p>
               </CardContent>
             </Card>
           </section>

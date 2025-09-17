@@ -18,10 +18,11 @@ import BottomNav from '@/components/bottom-nav';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import VisaIcon from '@/components/visa-icon';
 import { CheckCircle } from 'lucide-react';
-import { user } from '@/lib/data';
+import { useAuth } from '@/hooks/use-auth';
 
 export default function CardsPage() {
   const cardsPromoImage = PlaceHolderImages.find((p) => p.id === 'cards-promo');
+  const { user } = useAuth();
 
   useEffect(() => {
     // Add marquee animation styles
@@ -48,7 +49,7 @@ export default function CardsPage() {
     cardType: 'Black',
     bankName: 'Innovest Pacific Trust',
     cardNumber: '**** **** **** 7360',
-    cardHolder: user.name,
+    cardHolder: user?.displayName || 'Valued Customer',
     validThru: '08/28',
     balance: 'USD 10,500.00',
     dailyLimit: 'USD 1,000.00',

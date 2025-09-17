@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -15,6 +16,8 @@ export default function LoanDialogs() {
     setSelectionOpen(false);
     if (loanType === 'personal') {
       router.push('/loans/personal');
+    } else if (loanType === 'mortgage') {
+      router.push('/loans/mortgage');
     } else {
       // For other loan types, we can show the success message for now
       setSuccessOpen(true);

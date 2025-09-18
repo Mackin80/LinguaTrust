@@ -4,7 +4,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { ArrowDown, ArrowUp, ChevronDown } from 'lucide-react';
-import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
+import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
@@ -19,7 +19,19 @@ import BottomNav from '@/components/bottom-nav';
 import { activityFeed, Transaction } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { cn } from '@/lib/utils';
-import { ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
+import { ChartConfig } from '@/components/ui/chart';
+
+const chartConfig = {
+  positive: {
+    label: 'Income',
+    color: 'hsl(var(--chart-2))',
+  },
+  negative: {
+    label: 'Expense',
+    color: 'hsl(var(--chart-1))',
+  },
+} satisfies ChartConfig;
 
 export default function ActivityPage() {
   const [visibleItems, setVisibleItems] = useState(4);
@@ -56,47 +68,43 @@ export default function ActivityPage() {
                 <CardTitle>Recent Activity</CardTitle>
               </CardHeader>
               <CardContent className="pl-2">
-                <ResponsiveContainer width="100%" height={200}>
-                  <BarChart data={chartData}>
-                    <XAxis
-                      dataKey="date"
-                      stroke="hsl(var(--muted-foreground))"
-                      fontSize={12}
-                      tickLine={false}
-                      axisLine={false}
-                    />
-                    <YAxis
-                      stroke="hsl(var(--muted-foreground))"
-                      fontSize={12}
-                      tickLine={false}
-                      axisLine={false}
-                      tickFormatter={(value) => `$${value/1000}k`}
-                    />
-                     <Tooltip
-                      cursor={{ fill: 'hsla(var(--muted))' }}
-                      content={<ChartTooltipContent
-                        formatter={(value, name) => (
-                          <div className="flex flex-col">
-                            <span>{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value as number)}</span>
-                          </div>
-                        )}
-                        labelFormatter={(label) => new Date(label).toLocaleDateString()}
-                      />}
-                    />
-                    <Bar
-                      dataKey="amount"
-                      radius={[4, 4, 0, 0]}
-                      >
-                       {
-                        chartData.map((entry, index) => (
-                          <div key={`cell-${index}`}
-                            className={cn(entry.amount >= 0 ? 'fill-green-500' : 'fill-red-500')}
-                           />
-                        ))
-                      }
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
+                <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
+                  <ResponsiveContainer width="100%" height={200}>
+                    <BarChart data={chartData}>
+                      <XAxis
+                        dataKey="date"
+                        stroke="hsl(var(--muted-foreground))"
+                        fontSize={12}
+                        tickLine={false}
+                        axisLine={false}
+                      />
+                      <YAxis
+                        stroke="hsl(var(--muted-foreground))"
+                        fontSize={12}
+                        tickLine={false}
+                        axisLine={false}
+                        tickFormatter={(value) => `$${value/1000}k`}
+                      />
+                       <ChartTooltip
+                        cursor={{ fill: 'hsla(var(--muted))' }}
+                        content={<ChartTooltipContent
+                          formatter={(value, name) => (
+                            <div className="flex flex-col">
+                              <span>{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value as number)}</span>
+                            </div>
+                          )}
+                          labelFormatter={(label) => new Date(label).toLocaleDateString()}
+                        />}
+                      />
+                      <Bar
+                        dataKey="amount"
+                        radius={[4, 4, 0, 0]}
+                        fill="var(--color-positive)"
+                        >
+                      </Bar>
+                    </BarChart>
+                  </ResponsiveContainer>
+                </ChartContainer>
               </CardContent>
             </Card>
 

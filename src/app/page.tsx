@@ -3,9 +3,7 @@
 
 import React, { useState, useRef, useEffect, useContext } from 'react';
 import {
-  ArrowRightLeft,
   Bell,
-  Building2,
   CheckCircle,
   CreditCard,
   Eye,
@@ -127,33 +125,6 @@ export default function HomePage() {
       {/* Account Cards */}
       <AccountCards />
       
-      {/* Card Section */}
-       <Card className="shadow-lg bg-gradient-to-br from-gray-900 via-gray-800 to-black text-primary-foreground">
-          <CardHeader className="flex flex-row items-start justify-between">
-            <div>
-              <p className="font-semibold">Virtual Card</p>
-              <p className="text-xs opacity-80">Instantly available</p>
-            </div>
-            <VisaIcon className="w-16 h-auto" />
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <p className="text-2xl font-code tracking-widest">**** **** **** 7360</p>
-            <div className="flex justify-between items-end">
-               <div>
-                 <span className="text-xs opacity-80 block">CARD HOLDER</span>
-                 <p className="font-medium">Valued Customer</p>
-               </div>
-                <div className="text-right">
-                     <span className="text-xs opacity-80 block">VALID THRU</span>
-                     <span className="font-medium text-sm">08/28</span>
-                </div>
-            </div>
-            <Button variant="outline" className="w-full bg-white/10 hover:bg-white/20 border-white/20" asChild>
-                <Link href="/cards">Manage Card</Link>
-            </Button>
-          </CardContent>
-        </Card>
-
       {/* Promo Image */}
       <div className="relative rounded-lg overflow-hidden shadow-lg">
         {promoImage && (
@@ -198,14 +169,14 @@ export default function HomePage() {
                 <div className="p-2 bg-primary/10 rounded-full">
                   <CreditCard className="w-5 h-5 text-primary" />
                 </div>
-                <h3 className="font-semibold font-headline">Transfers</h3>
+                <h3 className="font-semibold font-headline">Virtual Cards</h3>
               </div>
                <span className="text-xs bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300 px-2 py-1 rounded-full">Active</span>
             </div>
-            <p className="text-sm text-muted-foreground mb-4">Send money with ease</p>
+            <p className="text-sm text-muted-foreground mb-4">Instantly available</p>
             <Button variant="secondary" className="w-full" asChild>
-                <Link href="/transfer">
-                    <ArrowRightLeft className="me-2" /> Make a Transfer
+                <Link href="/cards">
+                    <CreditCard className="me-2" /> Manage Cards
                 </Link>
             </Button>
           </CardContent>

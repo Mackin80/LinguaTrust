@@ -1,10 +1,12 @@
+
 'use client';
 
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { ArrowDown, ArrowUp, ChevronDown } from 'lucide-react';
+import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   Dialog,
   DialogContent,
@@ -17,6 +19,7 @@ import BottomNav from '@/components/bottom-nav';
 import { activityFeed, Transaction } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { cn } from '@/lib/utils';
+import { ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 
 export default function ActivityPage() {
   const [visibleItems, setVisibleItems] = useState(4);
@@ -34,6 +37,12 @@ export default function ActivityPage() {
     setIsDialogOpen(true);
   };
 
+  const chartData = activityFeed.slice(0, 7).reverse().map(item => ({
+    date: new Date(item.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+    amount: parseFloat(item.amount.replace(/[^0-9.-]+/g,"")),
+  }));
+
+
   return (
     <div className="bg-muted/40">
       <div className="relative mx-auto flex min-h-screen max-w-lg flex-col border-x bg-background shadow-2xl">
@@ -41,6 +50,57 @@ export default function ActivityPage() {
 
         <main className="flex-1 overflow-y-auto p-4 pb-20">
           <div className="space-y-4">
+             {/* Financial Summary Chart */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Recent Activity</CardTitle>
+              </CardHeader>
+              <CardContent className="pl-2">
+                <ResponsiveContainer width="100%" height={200}>
+                  <BarChart data={chartData}>
+                    <XAxis
+                      dataKey="date"
+                      stroke="hsl(var(--muted-foreground))"
+                      fontSize={12}
+                      tickLine={false}
+                      axisLine={false}
+                    />
+                    <YAxis
+                      stroke="hsl(var(--muted-foreground))"
+                      fontSize={12}
+                      tickLine={false}
+                      axisLine={false}
+                      tickFormatter={(value) => `$${value/1000}k`}
+                    />
+                     <Tooltip
+                      cursor={{ fill: 'hsla(var(--muted))' }}
+                      content={<ChartTooltipContent
+                        formatter={(value, name) => (
+                          <div className="flex flex-col">
+                            <span>{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value as number)}</span>
+                          </div>
+                        )}
+                        labelFormatter={(label) => new Date(label).toLocaleDateString()}
+                      />}
+                    />
+                    <Bar
+                      dataKey="amount"
+                      radius={[4, 4, 0, 0]}
+                      >
+                       {
+                        chartData.map((entry, index) => (
+                          <div key={`cell-${index}`}
+                            className={cn(entry.amount >= 0 ? 'fill-green-500' : 'fill-red-500')}
+                           />
+                        ))
+                      }
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </CardContent>
+            </Card>
+
+
             {/* Promo Image */}
             <div className="relative rounded-lg overflow-hidden shadow-lg">
               {promoImage && (
@@ -63,6 +123,9 @@ export default function ActivityPage() {
 
             {/* Activity List */}
             <Card>
+              <CardHeader>
+                <CardTitle>All Transactions</CardTitle>
+              </CardHeader>
               <CardContent className="p-0">
                 <div className="divide-y">
                   {activityFeed.slice(0, visibleItems).map((item, index) => (

@@ -3,6 +3,7 @@
 
 import React, { useState, useRef, useEffect, useContext } from 'react';
 import {
+  ArrowRightLeft,
   Bell,
   Building2,
   CheckCircle,
@@ -16,7 +17,7 @@ import {
 import Image from 'next/image';
 
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import AccountCards from '@/components/account-cards';
 import BottomNav from '@/components/bottom-nav';
@@ -31,6 +32,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import NotificationsSheet from '@/components/notifications-sheet';
 import LoanDialogs from '@/components/loan-dialogs';
 import VisaIcon from '@/components/visa-icon';
+import Link from 'next/link';
 
 export default function HomePage() {
   const { language, setDirection } = useContext(LanguageContext);
@@ -106,24 +108,51 @@ export default function HomePage() {
   const MainContent = () => (
     <div ref={contentRef} className="space-y-6">
       {/* Welcome Section */}
-      <Card className="overflow-hidden shadow-sm">
+      <Card className="overflow-hidden shadow-sm border-primary/20 bg-primary/5">
         <CardContent className="p-4 flex items-center gap-4">
-          <div className="bg-primary/10 rounded-full p-1">
-             <div className="w-14 h-14 rounded-full bg-primary/20 flex items-center justify-center">
+          <div className="bg-background rounded-full p-1 shadow-inner">
+             <div className="w-14 h-14 rounded-full bg-background flex items-center justify-center border">
                 <User className="w-8 h-8 text-primary" />
               </div>
           </div>
           <div>
-            <h3 className="text-muted-foreground flex items-center gap-2">
+            <h3 className="text-muted-foreground">
               Welcome back,
             </h3>
-            <h2 className="text-2xl font-bold font-headline">Valued Customer</h2>
+            <h2 className="text-2xl font-bold font-headline text-primary">Valued Customer</h2>
           </div>
         </CardContent>
       </Card>
 
       {/* Account Cards */}
       <AccountCards />
+      
+      {/* Card Section */}
+       <Card className="shadow-lg bg-gradient-to-br from-gray-900 via-gray-800 to-black text-primary-foreground">
+          <CardHeader className="flex flex-row items-start justify-between">
+            <div>
+              <p className="font-semibold">Virtual Card</p>
+              <p className="text-xs opacity-80">Instantly available</p>
+            </div>
+            <VisaIcon className="w-16 h-auto" />
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <p className="text-2xl font-code tracking-widest">**** **** **** 7360</p>
+            <div className="flex justify-between items-end">
+               <div>
+                 <span className="text-xs opacity-80 block">CARD HOLDER</span>
+                 <p className="font-medium">Valued Customer</p>
+               </div>
+                <div className="text-right">
+                     <span className="text-xs opacity-80 block">VALID THRU</span>
+                     <span className="font-medium text-sm">08/28</span>
+                </div>
+            </div>
+            <Button variant="outline" className="w-full bg-white/10 hover:bg-white/20 border-white/20" asChild>
+                <Link href="/cards">Manage Card</Link>
+            </Button>
+          </CardContent>
+        </Card>
 
       {/* Promo Image */}
       <div className="relative rounded-lg overflow-hidden shadow-lg">
@@ -144,22 +173,6 @@ export default function HomePage() {
           </p>
         </div>
       </div>
-      
-      {/* Card Section */}
-      <Card className="shadow-lg bg-gradient-to-br from-gray-900 via-gray-800 to-black text-primary-foreground">
-        <CardHeader className="flex flex-row items-center justify-between">
-          <p className="font-semibold">Virtual Card</p>
-          <VisaIcon className="w-16 h-auto" />
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <p className="text-2xl font-code tracking-widest">**** **** **** 1234</p>
-          <div className="flex justify-between text-sm opacity-80">
-            <span>Exp: 12/25</span>
-            <span>CVV: ***</span>
-          </div>
-           <Button variant="outline" className="w-full bg-white/10 hover:bg-white/20 border-white/20">Manage Card</Button>
-        </CardContent>
-      </Card>
 
       {/* Features Section */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -185,13 +198,15 @@ export default function HomePage() {
                 <div className="p-2 bg-primary/10 rounded-full">
                   <CreditCard className="w-5 h-5 text-primary" />
                 </div>
-                <h3 className="font-semibold font-headline">Virtual Cards</h3>
+                <h3 className="font-semibold font-headline">Transfers</h3>
               </div>
-              <span className="text-xs bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300 px-2 py-1 rounded-full">Active</span>
+               <span className="text-xs bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300 px-2 py-1 rounded-full">Active</span>
             </div>
-            <p className="text-sm text-muted-foreground mb-4">Card ending in •••• 7360</p>
-            <Button variant="secondary" className="w-full">
-              <CreditCard className="me-2" /> Manage Cards
+            <p className="text-sm text-muted-foreground mb-4">Send money with ease</p>
+            <Button variant="secondary" className="w-full" asChild>
+                <Link href="/transfer">
+                    <ArrowRightLeft className="me-2" /> Make a Transfer
+                </Link>
             </Button>
           </CardContent>
         </Card>

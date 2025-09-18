@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useRef, useEffect, useContext } from 'react';
@@ -30,7 +31,6 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import NotificationsSheet from '@/components/notifications-sheet';
 import LoanDialogs from '@/components/loan-dialogs';
 import VisaIcon from '@/components/visa-icon';
-import { useAuth } from '@/hooks/use-auth';
 
 export default function HomePage() {
   const { language, setDirection } = useContext(LanguageContext);
@@ -38,7 +38,6 @@ export default function HomePage() {
   const [isTranslating, setIsTranslating] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
   const originalContentRef = useRef<string | null>(null);
-  const { user } = useAuth();
 
   useEffect(() => {
     // Add marquee animation styles
@@ -118,7 +117,7 @@ export default function HomePage() {
             <h3 className="text-muted-foreground flex items-center gap-2">
               Welcome back,
             </h3>
-            <h2 className="text-2xl font-bold font-headline">{user?.displayName || 'Valued Customer'}</h2>
+            <h2 className="text-2xl font-bold font-headline">Valued Customer</h2>
           </div>
         </CardContent>
       </Card>

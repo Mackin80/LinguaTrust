@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState } from 'react';
@@ -7,13 +8,11 @@ import { Eye, EyeOff } from 'lucide-react';
 import { Button } from './ui/button';
 import { accounts } from '@/lib/data';
 import { cn } from '@/lib/utils';
-import { useAuth } from '@/hooks/use-auth';
 
 const AccountCards = () => {
   const [showBalance, setShowBalance] = useState(true);
   const [api, setApi] = React.useState<CarouselApi>()
   const [current, setCurrent] = React.useState(0)
-  const { user } = useAuth();
  
   React.useEffect(() => {
     if (!api) {
@@ -42,7 +41,7 @@ const AccountCards = () => {
                   <div className="flex justify-between items-start">
                     <div>
                       <p className="font-bold text-sm tracking-wider">{account.title}</p>
-                      <p className="text-xs opacity-80">{user?.displayName || 'Valued Customer'}</p>
+                      <p className="text-xs opacity-80">Valued Customer</p>
                     </div>
                     <div className="text-right">
                       <p className="font-semibold text-xs bg-white/10 px-2 py-1 rounded-full">{account.accountLabel}</p>

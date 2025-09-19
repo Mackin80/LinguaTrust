@@ -9,6 +9,8 @@ import {
   Bitcoin,
   Users,
   UserPlus,
+  Trash2,
+  ChevronRight,
 } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -22,6 +24,13 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
+
+const beneficiaries = [
+    {
+        name: 'Edward Sharp',
+        bank: 'Bank of America'
+    }
+]
 
 export default function TransferPage() {
   const seamlessTransferImage = PlaceHolderImages.find(
@@ -91,7 +100,28 @@ export default function TransferPage() {
                     </div>
                   </AccordionTrigger>
                   <AccordionContent className="p-4 border-t">
-                    <p className="text-muted-foreground text-center">No saved beneficiaries yet.</p>
+                    {beneficiaries.length > 0 ? (
+                        <div className="space-y-4">
+                            {beneficiaries.map((beneficiary, index) => (
+                                <div key={index} className="flex items-center justify-between">
+                                    <div>
+                                        <p className="font-semibold">{beneficiary.name}</p>
+                                        <p className="text-sm text-muted-foreground">{beneficiary.bank}</p>
+                                    </div>
+                                    <div className="flex items-center gap-2">
+                                        <Button variant="link" className="text-primary px-0">
+                                            View Details <ChevronRight className="w-4 h-4 ml-1" />
+                                        </Button>
+                                        <Button variant="ghost" size="icon" className="text-red-500 hover:bg-red-100 hover:text-red-600">
+                                            <Trash2 className="w-5 h-5" />
+                                        </Button>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    ) : (
+                        <p className="text-muted-foreground text-center">No saved beneficiaries yet.</p>
+                    )}
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>

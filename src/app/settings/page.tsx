@@ -9,6 +9,9 @@ import {
   Fingerprint,
   Landmark,
   LogOut,
+  KeyRound,
+  Mail,
+  User,
 } from 'lucide-react';
 import AppHeader from '@/components/header';
 import BottomNav from '@/components/bottom-nav';
@@ -18,6 +21,13 @@ import { Switch } from '@/components/ui/switch';
 import { Separator } from '@/components/ui/separator';
 import { AuthContext } from '@/hooks/auth-provider';
 import { useRouter } from 'next/navigation';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
 
 export default function SettingsPage() {
     const { logout } = useContext(AuthContext);
@@ -34,6 +44,42 @@ export default function SettingsPage() {
         <AppHeader />
 
         <main className="flex-1 overflow-y-auto p-4 pb-28 space-y-6">
+          <Card>
+            <CardHeader>
+                <CardTitle>PROFILE</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <Dialog>
+                    <DialogTrigger asChild>
+                        <Button variant="outline" className="w-full justify-between">
+                            <div className="flex items-center gap-3">
+                                <User className="w-5 h-5 text-muted-foreground" />
+                                <span>Edit Profile</span>
+                            </div>
+                            <ChevronRight className="w-5 h-5 text-muted-foreground" />
+                        </Button>
+                    </DialogTrigger>
+                    <DialogContent>
+                        <DialogHeader>
+                            <DialogTitle>Edit Profile</DialogTitle>
+                        </DialogHeader>
+                        <div className="flex flex-col gap-4 py-4">
+                            <Button asChild variant="outline">
+                                <Link href="/profile/change-password">
+                                    <KeyRound className="mr-2" /> Change Password
+                                </Link>
+                            </Button>
+                             <Button asChild variant="outline">
+                                <Link href="/profile/forgot-password">
+                                    <Mail className="mr-2" /> Forgot Password
+                                </Link>
+                            </Button>
+                        </div>
+                    </DialogContent>
+                </Dialog>
+            </CardContent>
+          </Card>
+            
           <Card>
             <CardHeader>
               <CardTitle>ACTIVATIONS</CardTitle>

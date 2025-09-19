@@ -158,29 +158,29 @@ export default function TransferPage() {
 
         {selectedBeneficiary && (
           <Dialog open={isDetailOpen} onOpenChange={setDetailOpen}>
-            <DialogContent>
-              <DialogHeader className="p-6 bg-primary text-primary-foreground">
+            <DialogContent className="p-0">
+              <DialogHeader className="p-4 bg-primary text-primary-foreground">
                 <DialogTitle>Beneficiary Details</DialogTitle>
               </DialogHeader>
-              <div className="p-6 space-y-4">
-                <div className="flex justify-between items-center text-sm border-b pb-3">
+              <div className="p-4 space-y-3">
+                <div className="flex justify-between items-center text-sm border-b pb-2">
                   <span className="text-muted-foreground">Bank Name:</span>
                   <span className="font-semibold">{selectedBeneficiary.bank}</span>
                 </div>
-                <div className="flex justify-between items-center text-sm border-b pb-3">
+                <div className="flex justify-between items-center text-sm border-b pb-2">
                   <span className="text-muted-foreground">Account Name:</span>
                   <span className="font-semibold">{selectedBeneficiary.name}</span>
                 </div>
-                <div className="flex justify-between items-center text-sm border-b pb-3">
+                <div className="flex justify-between items-center text-sm border-b pb-2">
                   <span className="text-muted-foreground">Account Number:</span>
                   <span className="font-semibold">{selectedBeneficiary.accountNumber}</span>
                 </div>
-                <div className="flex justify-between items-center text-sm pb-3">
+                <div className="flex justify-between items-center text-sm pb-2">
                   <span className="text-muted-foreground">Routing Number:</span>
                   <span className="font-semibold">{selectedBeneficiary.routingNumber}</span>
                 </div>
               </div>
-              <div className="flex justify-between items-center p-6 bg-muted/50 rounded-b-lg">
+              <div className="flex justify-between items-center p-4 bg-muted/50 rounded-b-lg">
                 <Button variant="ghost" onClick={handleCloseDetails}>Close</Button>
                 <Button asChild>
                     <Link href="/transfer/bank-account">Transfer Now</Link>

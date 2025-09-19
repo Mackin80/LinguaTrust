@@ -38,7 +38,7 @@ export default function ActivityPage() {
   const [selectedTransaction, setSelectedTransaction] = useState<Transaction | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
-  const promoImage = PlaceHolderImages.find((p) => p.id === 'promo-image');
+  const cardsPromoImage = PlaceHolderImages.find((p) => p.id === 'cards-promo');
 
   const showMoreItems = () => {
     setVisibleItems(activityFeed.length);
@@ -111,14 +111,16 @@ export default function ActivityPage() {
 
             {/* Promo Image */}
             <div className="relative rounded-lg overflow-hidden shadow-lg">
-              <Image
-                src="https://picsum.photos/seed/financial-security/800/300"
-                alt="Financial Security"
-                width={800}
-                height={300}
-                className="w-full h-auto aspect-[2/1] object-cover"
-                data-ai-hint="financial security"
-              />
+              {cardsPromoImage && (
+                <Image
+                  src={cardsPromoImage.imageUrl}
+                  alt={cardsPromoImage.description}
+                  width={800}
+                  height={300}
+                  className="w-full h-auto aspect-[2/1] object-cover"
+                  data-ai-hint={cardsPromoImage.imageHint}
+                />
+              )}
               <div className="absolute bottom-0 left-0 w-full h-16 bg-gradient-to-t from-black/70 to-transparent" />
               <div className="absolute bottom-0 left-0 w-full overflow-hidden">
                 <p className="w-full text-white font-bold text-lg whitespace-nowrap animate-marquee">

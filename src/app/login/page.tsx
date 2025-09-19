@@ -22,6 +22,7 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import LogoIcon from '@/components/logo-icon';
 import { AuthContext } from '@/hooks/auth-provider';
+import { useToast } from '@/hooks/use-toast';
 
 const formSchema = z.object({
   email: z.string().email('Invalid email address'),
@@ -31,6 +32,7 @@ const formSchema = z.object({
 export default function LoginPage() {
   const router = useRouter();
   const { login } = useContext(AuthContext);
+  const { toast } = useToast();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -41,9 +43,18 @@ export default function LoginPage() {
   });
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
-    console.log('Login successful', values);
-    login();
-    router.push('/');
+    try {
+      login(values.email, values.password);
+      router.push('/');
+    } catch (error) {
+        if (error instanceof Error) {
+            toast({
+                title: 'Login Failed',
+                description: error.message,
+                variant: 'destructive',
+            });
+        }
+    }
   };
 
   return (

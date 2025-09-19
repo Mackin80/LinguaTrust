@@ -22,6 +22,7 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import LogoIcon from '@/components/logo-icon';
 import { AuthContext } from '@/hooks/auth-provider';
+import { useToast } from '@/hooks/use-toast';
 
 
 const formSchema = z.object({
@@ -36,7 +37,8 @@ const formSchema = z.object({
 
 export default function SignupPage() {
   const router = useRouter();
-  const { login } = useContext(AuthContext);
+  const { signup } = useContext(AuthContext);
+  const { toast } = useToast();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -49,9 +51,22 @@ export default function SignupPage() {
   });
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
-    console.log('Signup successful', values);
-    login();
-    router.push('/');
+    try {
+        signup(values.fullName, values.email, values.password);
+        toast({
+            title: 'Signup Successful',
+            description: 'Please log in with your new credentials.',
+        });
+        router.push('/login');
+    } catch(error) {
+        if (error instanceof Error) {
+            toast({
+                title: 'Signup Failed',
+                description: error.message,
+                variant: 'destructive'
+            })
+        }
+    }
   };
 
   return (

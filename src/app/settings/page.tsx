@@ -1,13 +1,14 @@
 
 'use client';
 
-import React from 'react';
+import React, { useContext } from 'react';
 import Link from 'next/link';
 import {
   ChevronRight,
   FileText,
   Fingerprint,
   Landmark,
+  LogOut,
 } from 'lucide-react';
 import AppHeader from '@/components/header';
 import BottomNav from '@/components/bottom-nav';
@@ -15,8 +16,18 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
 import { Separator } from '@/components/ui/separator';
+import { AuthContext } from '@/hooks/auth-provider';
+import { useRouter } from 'next/navigation';
 
 export default function SettingsPage() {
+    const { logout } = useContext(AuthContext);
+    const router = useRouter();
+
+    const handleLogout = () => {
+        logout();
+        router.push('/login');
+    };
+
   return (
     <div className="bg-muted/40">
       <div className="relative mx-auto flex min-h-screen max-w-lg flex-col border-x bg-background shadow-2xl">
@@ -50,10 +61,10 @@ export default function SettingsPage() {
             <CardHeader>
               <CardTitle>OTHERS</CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="divide-y">
               <Button
                 variant="ghost"
-                className="w-full justify-between h-auto py-3 px-4"
+                className="w-full justify-between h-auto py-3 px-4 rounded-none"
                 asChild
               >
                 <Link href="/terms-and-conditions">
@@ -63,6 +74,17 @@ export default function SettingsPage() {
                   </div>
                   <ChevronRight className="w-5 h-5 text-muted-foreground" />
                 </Link>
+              </Button>
+               <Button
+                variant="ghost"
+                className="w-full justify-between h-auto py-3 px-4 text-red-500 hover:text-red-600 rounded-none"
+                onClick={handleLogout}
+              >
+                <div className="flex items-center gap-3">
+                  <LogOut className="w-5 h-5" />
+                  <span>Log Out</span>
+                </div>
+                <ChevronRight className="w-5 h-5" />
               </Button>
             </CardContent>
           </Card>

@@ -87,25 +87,25 @@ export default function TransferPage() {
           </section>
 
           <section>
-            <Card className="overflow-hidden">
-              {promoImage && (
-                 <div className="relative h-40 w-full">
+            <Card>
+              <CardContent className="grid md:grid-cols-2 gap-4 items-center p-6">
+                <div>
+                  <h3 className="text-lg font-semibold mb-2">Experience Seamless Transfers</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Experience seamless transfers with Innovest Pacific Trust, where sending and receiving funds is effortless and efficient.
+                  </p>
+                </div>
+                <div className="relative h-32 w-full overflow-hidden rounded-lg">
+                  {promoImage && (
                     <Image
-                        src={promoImage.imageUrl}
-                        alt={promoImage.description}
-                        fill
-                        style={{ objectFit: 'cover' }}
-                        data-ai-hint={promoImage.imageHint}
+                      src={promoImage.imageUrl}
+                      alt={promoImage.description}
+                      fill
+                      style={{ objectFit: 'cover' }}
+                      data-ai-hint={promoImage.imageHint}
                     />
-                 </div>
-              )}
-              <CardHeader>
-                <CardTitle>Experience Seamless Transfers</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">
-                  Experience seamless transfers with Innovest Pacific Trust, where sending and receiving funds is effortless and efficient.
-                </p>
+                  )}
+                </div>
               </CardContent>
             </Card>
           </section>

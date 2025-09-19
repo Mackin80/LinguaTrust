@@ -1,7 +1,7 @@
 
 'use client';
 
-import React, { useState, useRef, useEffect, useContext } from 'react';
+import React, { useState, useRef, useEffect, useContext, useCallback } from 'react';
 import {
   Bell,
   CheckCircle,
@@ -36,8 +36,14 @@ export default function HomePage() {
   const { language, setDirection } = useContext(LanguageContext);
   const [translatedHtml, setTranslatedHtml] = useState<string | null>(null);
   const [isTranslating, setIsTranslating] = useState(false);
-  const contentRef = useRef<HTMLDivElement>(null);
-  const originalContentRef = useRef<string | null>(null);
+  const [originalContent, setOriginalContent] = useState<string | null>(null);
+
+  const contentRefCallback = useCallback((node: HTMLDivElement) => {
+    if (node !== null && !originalContent) {
+      setOriginalContent(node.innerHTML);
+    }
+  }, [originalContent]);
+
 
   useEffect(() => {
     // Add marquee animation styles
@@ -69,15 +75,11 @@ export default function HomePage() {
     }
 
     const translateContent = async () => {
-      if (contentRef.current) {
-        if (!originalContentRef.current) {
-          originalContentRef.current = contentRef.current.innerHTML;
-        }
-        
+      if (originalContent) {
         setIsTranslating(true);
         try {
           const result = await translateHomepage({
-            htmlContent: originalContentRef.current,
+            htmlContent: originalContent,
             targetLanguage: language.name,
           });
           setTranslatedHtml(result.translatedHtmlContent);
@@ -99,12 +101,12 @@ export default function HomePage() {
     };
 
     translateContent();
-  }, [language, setDirection]);
+  }, [language, originalContent, setDirection]);
 
   const promoImage = PlaceHolderImages.find(p => p.id === 'promo-image');
 
   const MainContent = () => (
-    <div ref={contentRef} className="space-y-6">
+    <div ref={contentRefCallback} className="space-y-6">
       {/* Welcome Section */}
       <Card className="overflow-hidden shadow-sm border-primary/20 bg-primary/5">
         <CardContent className="p-4 flex items-center gap-4">

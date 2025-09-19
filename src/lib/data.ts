@@ -4,6 +4,16 @@ export const user = {
   name: 'James Maddox',
 };
 
+// Mock user database
+export const users = [
+    {
+        id: '1',
+        fullName: 'Valued Customer',
+        email: 'user@example.com',
+        password: 'password123'
+    }
+]
+
 export const accounts = [
   {
     type: 'Fiat',

@@ -42,8 +42,8 @@ const beneficiaries = [
 ]
 
 export default function TransferPage() {
-  const seamlessTransferImage = PlaceHolderImages.find(
-    (p) => p.id === 'seamless-transfer'
+  const promoImage = PlaceHolderImages.find(
+    (p) => p.id === 'promo-image'
   );
   
   const [selectedBeneficiary, setSelectedBeneficiary] = useState<(typeof beneficiaries)[0] | null>(null);
@@ -88,14 +88,14 @@ export default function TransferPage() {
 
           <section>
             <Card className="overflow-hidden">
-              {seamlessTransferImage && (
-                 <div className="relative h-48 w-full">
+              {promoImage && (
+                 <div className="relative h-40 w-full">
                     <Image
-                        src={seamlessTransferImage.imageUrl}
-                        alt={seamlessTransferImage.description}
+                        src={promoImage.imageUrl}
+                        alt={promoImage.description}
                         fill
                         style={{ objectFit: 'cover' }}
-                        data-ai-hint={seamlessTransferImage.imageHint}
+                        data-ai-hint={promoImage.imageHint}
                     />
                  </div>
               )}

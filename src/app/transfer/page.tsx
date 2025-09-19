@@ -29,6 +29,7 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
+  DialogFooter,
 } from '@/components/ui/dialog';
 
 const beneficiaries = [
@@ -157,35 +158,35 @@ export default function TransferPage() {
         </main>
 
         {selectedBeneficiary && (
-          <Dialog open={isDetailOpen} onOpenChange={setDetailOpen}>
-            <DialogContent className="p-0">
-              <DialogHeader className="p-4 bg-primary text-primary-foreground">
+          <Dialog open={isDetailOpen} onOpenChange={handleCloseDetails}>
+            <DialogContent>
+              <DialogHeader>
                 <DialogTitle>Beneficiary Details</DialogTitle>
               </DialogHeader>
-              <div className="p-4 space-y-3">
-                <div className="flex justify-between items-center text-sm border-b pb-2">
+              <div className="space-y-2 py-4">
+                <div className="flex justify-between">
                   <span className="text-muted-foreground">Bank Name:</span>
-                  <span className="font-semibold">{selectedBeneficiary.bank}</span>
+                  <span className="font-medium">{selectedBeneficiary.bank}</span>
                 </div>
-                <div className="flex justify-between items-center text-sm border-b pb-2">
+                <div className="flex justify-between">
                   <span className="text-muted-foreground">Account Name:</span>
-                  <span className="font-semibold">{selectedBeneficiary.name}</span>
+                  <span className="font-medium">{selectedBeneficiary.name}</span>
                 </div>
-                <div className="flex justify-between items-center text-sm border-b pb-2">
+                <div className="flex justify-between">
                   <span className="text-muted-foreground">Account Number:</span>
-                  <span className="font-semibold">{selectedBeneficiary.accountNumber}</span>
+                  <span className="font-medium">{selectedBeneficiary.accountNumber}</span>
                 </div>
-                <div className="flex justify-between items-center text-sm pb-2">
+                <div className="flex justify-between">
                   <span className="text-muted-foreground">Routing Number:</span>
-                  <span className="font-semibold">{selectedBeneficiary.routingNumber}</span>
+                  <span className="font-medium">{selectedBeneficiary.routingNumber}</span>
                 </div>
               </div>
-              <div className="flex justify-between items-center p-4 bg-muted/50 rounded-b-lg">
+              <DialogFooter>
                 <Button variant="ghost" onClick={handleCloseDetails}>Close</Button>
                 <Button asChild>
                     <Link href="/transfer/bank-account">Transfer Now</Link>
                 </Button>
-              </div>
+              </DialogFooter>
             </DialogContent>
           </Dialog>
         )}

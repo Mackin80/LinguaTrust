@@ -1,7 +1,7 @@
 
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import {
   ArrowRightLeft,
@@ -24,11 +24,19 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 
 const beneficiaries = [
     {
         name: 'Edward Sharp',
-        bank: 'Bank of America'
+        bank: 'Bank of America',
+        accountNumber: '355012237794',
+        routingNumber: '260182690'
     }
 ]
 
@@ -36,6 +44,19 @@ export default function TransferPage() {
   const seamlessTransferImage = PlaceHolderImages.find(
     (p) => p.id === 'seamless-transfer'
   );
+  
+  const [selectedBeneficiary, setSelectedBeneficiary] = useState<(typeof beneficiaries)[0] | null>(null);
+  const [isDetailOpen, setDetailOpen] = useState(false);
+
+  const handleViewDetails = (beneficiary: (typeof beneficiaries)[0]) => {
+    setSelectedBeneficiary(beneficiary);
+    setDetailOpen(true);
+  }
+
+  const handleCloseDetails = () => {
+    setDetailOpen(false);
+    setSelectedBeneficiary(null);
+  }
 
   return (
     <div className="bg-muted/40">
@@ -109,7 +130,7 @@ export default function TransferPage() {
                                         <p className="text-sm text-muted-foreground">{beneficiary.bank}</p>
                                     </div>
                                     <div className="flex items-center gap-2">
-                                        <Button variant="link" className="text-primary px-0">
+                                        <Button variant="link" className="text-primary px-0" onClick={() => handleViewDetails(beneficiary)}>
                                             View Details <ChevronRight className="w-4 h-4 ml-1" />
                                         </Button>
                                         <Button variant="ghost" size="icon" className="text-red-500 hover:bg-red-100 hover:text-red-600">
@@ -134,6 +155,40 @@ export default function TransferPage() {
             </div>
           </section>
         </main>
+
+        {selectedBeneficiary && (
+          <Dialog open={isDetailOpen} onOpenChange={setDetailOpen}>
+            <DialogContent>
+              <DialogHeader className="p-6 bg-primary text-primary-foreground">
+                <DialogTitle>Beneficiary Details</DialogTitle>
+              </DialogHeader>
+              <div className="p-6 space-y-4">
+                <div className="flex justify-between items-center text-sm border-b pb-3">
+                  <span className="text-muted-foreground">Bank Name:</span>
+                  <span className="font-semibold">{selectedBeneficiary.bank}</span>
+                </div>
+                <div className="flex justify-between items-center text-sm border-b pb-3">
+                  <span className="text-muted-foreground">Account Name:</span>
+                  <span className="font-semibold">{selectedBeneficiary.name}</span>
+                </div>
+                <div className="flex justify-between items-center text-sm border-b pb-3">
+                  <span className="text-muted-foreground">Account Number:</span>
+                  <span className="font-semibold">{selectedBeneficiary.accountNumber}</span>
+                </div>
+                <div className="flex justify-between items-center text-sm pb-3">
+                  <span className="text-muted-foreground">Routing Number:</span>
+                  <span className="font-semibold">{selectedBeneficiary.routingNumber}</span>
+                </div>
+              </div>
+              <div className="flex justify-between items-center p-6 bg-muted/50 rounded-b-lg">
+                <Button variant="ghost" onClick={handleCloseDetails}>Close</Button>
+                <Button asChild>
+                    <Link href="/transfer/bank-account">Transfer Now</Link>
+                </Button>
+              </div>
+            </DialogContent>
+          </Dialog>
+        )}
 
         <BottomNav />
       </div>
